@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('/fonts/') format('woff2'),
+       url('/fonts/IRANSansX-MediumD4.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+html,
+body {
+  color: white;
+  background-color: rgb(0, 0, 19);
+  font-family: 'MyFont';
+  direction: rtl;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+input{
+  outline: none;
+}
+
+#backgroundFooter{
+  background: #e30909;
+background: linear-gradient(180deg, rgba(227, 9, 9, 0) 0%, rgba(77, 100, 255, 0) 47%, rgba(255, 255, 255, 0.09) 100%);
+}
+
+#downloadLink{
+  color: rgb(0, 0, 19);
+}
+
+
+* {
+  --sb-track-color: rgb(28, 28, 31);
+  --sb-thumb-color: #e0ba123f;
+  --sb-size: 13px;
+}
+
+*::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+  
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
+
+
+/* انیمیشن شناور (بالا و پایین) */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1.05); /* scale(1.05) برای جلوگیری از دیده شدن فضای خالی */
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+  }
+}
+
+/* کلاس اختصاصی برای استفاده از انیمیشن */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* اگر خواستید انیمیشن زوم آرام (Ken Burns) را تست کنید */
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.animate-kenburns {
+  animation: kenburns 20s ease-in-out infinite;
+}
