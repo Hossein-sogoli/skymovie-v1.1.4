@@ -56,10 +56,10 @@ function Index({ newMovies = [], favorites = [] }) {
         {/* Favorite Section*/}
         <div className="mt-7 sm:px-0">
           <div className="mb-4">
-            <span className="text-2xl sm:text-2xl">محبوب ترین فیلم ها</span>
+            <span className="text-xl sm:text-2xl">محبوب ترین فیلم ها</span>
           </div>
-          <div className="w-20 h-0.5 bg-amber-300"></div>
-          <div className="grid grid-cols-2 px-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
+          <div className="w-12 sm:w-20 h-0.5 bg-amber-300"></div>
+          <div className="grid grid-cols-2 px-0 sm:px-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
             {favorites.map((movieF) => (
               <FavoriteMovie key={movieF.id} {...movieF} />
             ))}
@@ -67,16 +67,16 @@ function Index({ newMovies = [], favorites = [] }) {
         </div>
 
         {/* New Movie */}
-        <div className="mt-20 container mx-auto px-4 lg:px-0">
+        <div className="mt-10 sm:mt-20 container mx-auto px-0 sm:px-4 lg:px-0">
           <div
             ref={listStartRef}
-            className="text-2xl sm:text-2xl lg:text-2xl my-6 sm:my-8 lg:my-12"
+            className="scroll-mt-16 sm:scroll-mt-20 lg:scroll-mt-0 text-xl sm:text-2xl lg:text-2xl my-6 sm:my-8 lg:my-12"
           >
             <p className="mb-4">
               جدیدترین فیلم های{" "}
               <span className="text-amber-300">اسکای مووی</span>
             </p>
-            <div className="w-20 h-0.5 bg-amber-300"></div>
+            <div className="w-12 sm:w-20 h-0.5 bg-amber-300"></div>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">

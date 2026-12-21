@@ -14,12 +14,13 @@ function Movie({
   id,
 }) {
   return (
-    <div className="px-4 sm:px-6 lg:px-0 mb-4 sm:mb-20">
-      {/* نسخه موبایل */}
+    <div className="px-0 sm:px-6 lg:px-0 mb-5 sm:mb-20">
+      {/* نسخه موبایل — بازطراحی‌شده */}
       <div className="block sm:hidden">
-        <div className="relative bg-gradient-to-br from-gray-900/95 to-gray-950/95 backdrop-blur-sm rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
-          <Link href={`/movies/${id}`}>
-            <div className="relative w-full h-56">
+        <Link href={`/movies/${id}`} className="block">
+          <div className="bg-gray-900/70 rounded-xl border border-gray-800 overflow-hidden">
+            {/* پوستر — عنصر اصلی، بدون متن روی آن */}
+            <div className="relative w-full aspect-[2/3]">
               <Image
                 src={img}
                 alt={title}
@@ -27,45 +28,40 @@ function Movie({
                 className="object-cover"
                 priority={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/50 to-transparent" />
-              <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md rounded-full px-3 py-1">
-                <span className="text-amber-400 font-bold">{score}</span>
-                <span className="text-gray-300 text-xs">/10</span>
-              </div>
-              <h3 className="absolute bottom-3 right-3 left-3 text-white text-xl font-bold line-clamp-2">
-                {title}
-              </h3>
             </div>
-          </Link>
 
-          <div className="p-4">
-            <div className="flex justify-between text-gray-400 text-sm mb-3">
-              <span>{country}</span>
-              <span>{time} دقیقه</span>
+            {/* اطلاعات — فقط چیزهای ضروری */}
+            <div className="p-3">
+              {/* ردیف اول: عنوان + امتیاز */}
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-white text-base leading-snug line-clamp-2 flex-1">
+                  {title}
+                </h3>
+                <span className="shrink-0 text-amber-400 text-sm tabular-nums">
+                  {score}
+                  <span className="text-gray-500 text-xs">/10</span>
+                </span>
+              </div>
+
+              {/* ردیف دوم: فقط ژانرها (حداکثر دو تا، به صورت متن ساده) */}
+              {(genreOne || genreTwo) && (
+                <p className="mt-1.5 text-xs text-gray-400">
+                  {[genreOne, genreTwo].filter(Boolean).join(" · ")}
+                </p>
+              )}
+
+              {/* ردیف سوم: یک خط خلاصه — فقط اگر وجود داشت */}
+              {summary && (
+                <p className="mt-2 text-xs text-gray-500 leading-relaxed line-clamp-2">
+                  {summary}
+                </p>
+              )}
             </div>
-            
-            <div className="flex gap-2 mb-3">
-              <span className="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-full text-xs">{genreOne}</span>
-              <span className="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-full text-xs">{genreTwo}</span>
-            </div>
-            
-            <p className="text-gray-300 text-sm leading-relaxed mb-4 line-clamp-3">
-              {summary}
-            </p>
-            
-            <Link href={`/movies/${id}`}>
-              <button className="w-full bg-gray-950 rounded-xl py-3 text-white font-semibold flex items-center justify-center gap-2 active:scale-95 transition-transform">
-                <span>ادامه / دانلود</span>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-              </button>
-            </Link>
           </div>
-        </div>
+        </Link>
       </div>
 
-      {/* نسخه دسکتاپ (دست نخورده) */}
+      {/* نسخه دسکتاپ — دست‌نخورده */}
       <div className="hidden sm:flex flex-col lg:flex-row gap-5 lg:gap-6">
         <Link href={`/movies/${id}`}>
           <div className="relative w-full lg:w-48 xl:w-56 h-72 sm:h-80 lg:h-64 xl:h-72 flex-shrink-0">

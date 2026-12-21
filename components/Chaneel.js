@@ -1,19 +1,18 @@
 import React from "react";
-import Link from "next/link";
 
 function Chaneel() {
   return (
-    /* در موبایل flex-row (کنار هم) و در دسکتاپ lg:flex-col (زیر هم) */
-    <div className="flex flex-row lg:mx-3 lg:flex-col gap-4 lg:gap-6 w-[97.5%]">
+    /* موبایل: دو تصویر کنار هم و برابر | دسکتاپ: زیر هم مثل قبل */
+    <div className="flex flex-row lg:flex-col gap-3 sm:gap-4 lg:gap-6 w-full lg:w-[97.5%] lg:mx-3">
       {/* Telegram */}
       <a
         href={"https://t.me/sky_movie_ir"}
         target="_blank"
         rel="noopener noreferrer"
+        className="flex-1 min-w-0 lg:flex-none"
       >
         <img
-          /* در موبایل عرض نصف صفحه (w-1/2) و در دسکتاپ تمام عرض (w-full) */
-          className="w-1/2 lg:w-full h-auto rounded-xl cursor-pointer object-cover"
+          className="w-full h-24 sm:h-28 lg:h-auto rounded-xl cursor-pointer object-cover"
           src="/img/telegram.webp"
           alt="Telegram"
         />
@@ -26,9 +25,10 @@ function Chaneel() {
         }
         target="_blank"
         rel="noopener noreferrer"
+        className="flex-1 min-w-0 lg:flex-none"
       >
         <img
-          className="w-1/2 lg:w-full h-auto rounded-xl cursor-pointer object-cover"
+          className="w-full h-24 sm:h-28 lg:h-auto rounded-xl cursor-pointer object-cover"
           src="/img/instagram.png"
           alt="Instagram"
         />

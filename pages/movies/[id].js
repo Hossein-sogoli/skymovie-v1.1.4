@@ -16,89 +16,99 @@ function MoviePage({ movie, favorites = [] }) {
         <meta name="description" content="skymovie" />
       </Head>
 
-      {/* نسخه موبایل - بدون تغییر */}
+      {/* نسخه موبایل - بازطراحی‌شده */}
       <div className="block md:hidden">
-        <div className="px-[8%] px-4 py-6 mt-16">
-          <div className="flex justify-center mb-8">
-            <div className="w-[70%] max-w-[280px] aspect-[2/3] relative">
+        <div className="px-4 py-5 mt-4">
+          {/* پوستر */}
+          <div className="flex justify-center mb-5">
+            <div className="w-[64%] max-w-[250px] aspect-[2/3] relative rounded-xl overflow-hidden border border-gray-800 shadow-xl">
               <Image
                 src={movie.img}
                 alt="poster"
                 fill
-                className="rounded-2xl object-cover shadow-2xl"
+                className="object-cover"
                 priority
               />
             </div>
           </div>
 
-          <div className="mb-4 text-center">
-            <h1 className="text-2xl font-bold">
+          {/* عنوان */}
+          <div className="mb-3 px-2 text-center">
+            <h1 className="text-xl leading-snug">
               {movie.genreOne ? "دانلود فیلم " : ""}
               {movie.title}
             </h1>
           </div>
 
+          {/* کشور و زمان */}
           {(movie.country || movie.time) && (
-            <div className="flex justify-center items-center gap-3 mb-6 text-sm text-gray-500">
-              {movie.country && (
-                <>
-                  <span>محصول {movie.country}</span>
-                  {movie.time && <div className="w-4 h-0.5 bg-gray-500"></div>}
-                </>
+            <div className="flex justify-center items-center gap-2.5 mb-4 text-[13px] text-gray-400">
+              {movie.country && <span>محصول {movie.country}</span>}
+              {movie.country && movie.time && (
+                <span className="w-4 h-0.5 bg-gray-600" />
               )}
-              {movie.time && <span>{movie.time} دقیقه</span>}
+              {movie.time && (
+                <span className="tabular-nums">{movie.time} دقیقه</span>
+              )}
             </div>
           )}
 
-          <div className="flex justify-between items-center mb-6">
+          {/* ژانرها و امتیاز */}
+          <div className="flex items-center justify-between gap-3 mb-6">
             <div className="flex flex-wrap gap-2">
               {movie.genreOne && (
-                <div className="px-3 py-1 text-sm border rounded-xl">
+                <div className="px-2.5 py-1 text-xs rounded-lg border border-gray-700 bg-gray-900 text-gray-300">
                   {movie.genreOne}
                 </div>
               )}
               {movie.genreTwo && (
-                <div className="px-3 py-1 text-sm border rounded-xl">
+                <div className="px-2.5 py-1 text-xs rounded-lg border border-gray-700 bg-gray-900 text-gray-300">
                   {movie.genreTwo}
                 </div>
               )}
               {movie.genre && (
-                <div className="px-3 py-1 text-sm border rounded-xl">
+                <div className="px-2.5 py-1 text-xs rounded-lg border border-gray-700 bg-gray-900 text-gray-300">
                   {movie.genre}
                 </div>
               )}
             </div>
             {movie.score && (
-              <div className="text-amber-300">
-                <span className="text-2xl font-bold">{movie.score}</span>
-                <span className="text-sm">/10</span>
+              <div className="shrink-0 tabular-nums">
+                <span className="text-amber-400 text-xl">
+                  {movie.score}
+                </span>
+                <span className="text-gray-500 text-xs">/10</span>
               </div>
             )}
           </div>
 
+          {/* خلاصه داستان */}
           {movie.summary && (
-            <div className="mb-8 bg-gray-900/50 rounded-xl overflow-hidden">
-              <div className="p-3 border-b border-gray-700 text-center font-bold">
-                خلاصه داستان
+            <div className="mb-6 bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-gray-800">
+                <p className="text-sm text-gray-100">
+                  خلاصه داستان
+                </p>
               </div>
               <div className="p-4">
-                <p className="text-sm leading-relaxed text-gray-300">
+                <p className="text-sm leading-7 text-gray-300">
                   {movie.summary}
                 </p>
               </div>
             </div>
           )}
 
-          <div className="space-y-4 mb-8">
-            <div className="bg-gray-900/30 rounded-xl overflow-hidden">
-              <div className="flex items-center gap-2 p-3 border-r-4 border-amber-500 bg-gray-900/50 w-fit">
+          <div className="space-y-4 mb-6">
+            {/* دانلود / پخش */}
+            <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={1.5}
                   stroke="currentColor"
-                  className="size-5"
+                  className="size-5 text-gray-300"
                 >
                   <path
                     strokeLinecap="round"
@@ -106,43 +116,42 @@ function MoviePage({ movie, favorites = [] }) {
                     d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
                   />
                 </svg>
-                <span className="text-sm font-medium">دانلود / پخش فیلم</span>
+                <span className="text-sm font-bold text-gray-100">
+                  دانلود / پخش فیلم
+                </span>
               </div>
-              <div className="p-4 space-y-4">
-                <div>
-                  <Link
-                    href={""}
-                    className="block text-gray-950 w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-center p-3 rounded-lg font-medium transition-colors min-h-[48px]"
-                  >
-                    {movie.title}
-                  </Link>
-                  <p className="text-xs text-gray-500 mt-2 text-right">
+              <div className="p-4 space-y-2.5">
+                <Link
+                  href={""}
+                  className="flex items-center justify-between gap-2 h-12 px-3.5 rounded-xl bg-white hover:bg-white/80 text-black text-sm font-bold transition-colors"
+                >
+                  <span className="truncate">{movie.title}</span>
+                  <span className="shrink-0 text-[11px] font-semibold bg-black/10 px-2 py-1 rounded-md">
                     کیفیت 1080
-                  </p>
-                </div>
-                <div>
-                  <Link
-                    href={""}
-                    className="block text-gray-950 w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-center p-3 rounded-lg font-medium transition-colors min-h-[48px]"
-                  >
-                    {movie.title}
-                  </Link>
-                  <p className="text-xs text-gray-500 mt-2 text-right">
+                  </span>
+                </Link>
+                <Link
+                  href={""}
+                  className="flex items-center justify-between gap-2 h-12 px-3.5 rounded-xl bg-white hover:bg-white/80 text-black text-sm font-bold transition-colors"
+                >
+                  <span className="truncate">{movie.title}</span>
+                  <span className="shrink-0 text-[11px] font-semibold bg-black/10 px-2 py-1 rounded-md">
                     کیفیت 720
-                  </p>
-                </div>
+                  </span>
+                </Link>
               </div>
             </div>
 
-            <div className="bg-gray-900/30 rounded-xl overflow-hidden">
-              <div className="flex items-center gap-2 p-3 border-r-4 border-blue-500 bg-gray-900/50 w-fit">
+            {/* راهنما */}
+            <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={1.5}
                   stroke="currentColor"
-                  className="size-5"
+                  className="size-5 text-gray-300"
                 >
                   <path
                     strokeLinecap="round"
@@ -150,12 +159,14 @@ function MoviePage({ movie, favorites = [] }) {
                     d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"
                   />
                 </svg>
-                <span className="text-sm font-medium">مشکلی پیش اومده؟</span>
+                <span className="text-sm text-gray-100">
+                  مشکلی پیش اومده؟
+                </span>
               </div>
               <div className="p-4">
                 <Link
                   href={""}
-                  className="block w-full bg-gray-700 hover:bg-gray-600 active:bg-gray-800 text-center p-3 rounded-lg font-medium transition-colors min-h-[48px]"
+                  className="flex items-center justify-center h-12 px-3 rounded-xl bg-gray-800 hover:bg-gray-700 active:bg-gray-900 border border-gray-700 text-sm font-medium text-gray-100 transition-colors"
                 >
                   آموزش دانلود فیلم
                 </Link>
@@ -165,9 +176,9 @@ function MoviePage({ movie, favorites = [] }) {
 
           {/* فیلم‌های پیشنهادی */}
           <div>
-            <h3 className="text-lg font-bold mb-4 pr-2">فیلم های پیشنهادی</h3>
-            <div className="overflow-x-auto overflow-y-hidden pb-4 -mx-4 px-4">
-              <div className="flex gap-4 min-w-max">
+            <h3 className="text-base mb-3">فیلم های پیشنهادی</h3>
+            <div className="overflow-x-auto overflow-y-hidden pb-2 -mx-4 px-4">
+              <div className="flex gap-3 min-w-max">
                 {favorites.map((movieF) => (
                   <div key={movieF.id} className="w-[140px] flex-shrink-0">
                     <NewMovie {...movieF} />

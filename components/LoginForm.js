@@ -12,21 +12,21 @@ export default function LoginForm() {
   };
 
   return (
-    // min-h-full جایگزین min-h-screen شد تا با ارتفاع والد (h-screen) هماهنگ شود
     <div
-      className="w-full min-h-full flex items-center justify-center px-4 py-8 relative z-10"
+      className="w-full min-h-full flex items-center justify-center px-4 py-6 sm:py-8 relative z-10"
       dir="rtl"
     >
-      <div className="w-full max-w-md rounded-2xl p-8 space-y-8 bg-black/40 backdrop-blur-md border border-gray-700 shadow-2xl md:bg-transparent md:backdrop-blur-none md:border-none md:shadow-none">
-        
+      <div className="w-full max-w-md rounded-2xl p-5 sm:p-8 space-y-6 sm:space-y-8 bg-black/40 backdrop-blur-md border border-gray-700 shadow-2xl md:bg-transparent md:backdrop-blur-none md:border-none md:shadow-none">
         <div className="text-center">
-          <h2 className="text-3xl font-extrabold text-white">به اسکای مووی خوش آمدید !</h2>
-          <p className="mt-4 text-sm text-gray-400">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+            به اسکای مووی خوش آمدید !
+          </h2>
+          <p className="mt-3 sm:mt-4 text-[13px] sm:text-sm text-gray-400 leading-relaxed">
             برای ورود به اسکای مووی اطلاعات خود را وارد کنید.
           </p>
         </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        <form className="mt-6 sm:mt-8 space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
           <div>
             <label
               htmlFor="email"
@@ -38,9 +38,10 @@ export default function LoginForm() {
               id="email"
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="appearance-none block w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors sm:text-sm text-white"
+              className="appearance-none block w-full min-h-[48px] px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg shadow-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-colors text-base sm:text-sm text-white"
               placeholder="example@email.com"
             />
           </div>
@@ -56,25 +57,26 @@ export default function LoginForm() {
               id="password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="appearance-none block w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors sm:text-sm text-white"
+              className="appearance-none block w-full min-h-[48px] px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg shadow-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-colors text-base sm:text-sm text-white"
               placeholder="••••••••"
             />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <div className="flex items-center gap-x-2">
               <input
                 id="remember-me"
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer"
+                className="h-5 w-5 accent-blue-500 cursor-pointer rounded border-gray-600 bg-gray-800"
               />
               <label
                 htmlFor="remember-me"
-                className="text-sm text-white cursor-pointer"
+                className="text-sm text-white cursor-pointer select-none"
               >
                 مرا به خاطر بسپار
               </label>
@@ -92,7 +94,7 @@ export default function LoginForm() {
           <div>
             <button
               type="submit"
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-[16px] text-white bg-blue-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 active:scale-[0.98]"
+              className="w-full h-12 flex items-center justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-base text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-950 focus:ring-blue-500 transition-all duration-200 active:scale-[0.98]"
             >
               ورود به حساب کاربری موقتا غیرفعاله!
             </button>
@@ -104,7 +106,7 @@ export default function LoginForm() {
             href="/"
             className="font-medium text-blue-400 hover:text-blue-500 transition-colors"
           >
-           بازگشت به صفحه اصلی
+            بازگشت به صفحه اصلی
           </Link>
         </p>
       </div>

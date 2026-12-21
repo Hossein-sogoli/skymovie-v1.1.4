@@ -64,7 +64,7 @@ function ArticlesPage({ article, favorites = [] }) {
           <div>
             {/* title */}
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold">
+              <h1 className="text-2xl md:text-3xl">
                 {article.title}
               </h1>
             </div>

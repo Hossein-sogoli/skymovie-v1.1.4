@@ -24,7 +24,7 @@ function Article({ id, title, img, Author, Date, type }) {
 
         {/* ۲. بخش متن و اطلاعات: در موبایل زیر عکس قرار می‌گیرد */}
         <div className="flex flex-col flex-1 justify-between py-1">
-          <h2 className="text-base sm:text-lg md:text-xl font-bold text-gray-100 leading-snug sm:leading-relaxed text-right transition-colors duration-200">
+          <h2 className="text-base sm:text-lg md:text-x text-gray-100 leading-snug sm:leading-relaxed text-right transition-colors duration-200">
             {title}
           </h2>
 
