@@ -3,10 +3,9 @@ import Link from "next/link";
 
 function Article({ id, title, img, Author, Date, type }) {
   // تشخیص مسیر بر اساس نوع مقاله (خبر یا مقاله عادی)
-  const basePath = type === "cinemaNews" ? "/news" : "/articles";
 
   return (
-    <Link href={`${basePath}/${id}`}>
+    <Link href={`/articles/${id}`}>
       <div
         id={id}
         className="w-full rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row-reverse gap-4 sm:gap-6 shadow-lg mb-6 border border-zinc-800/60 transition-all duration-300 hover:bg-[#0000005b] group cursor-pointer"
