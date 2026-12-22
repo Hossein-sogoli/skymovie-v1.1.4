@@ -1,14 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
 import NewMovie from "@/components/New-movie";
+import DownloadTutorialModal from "@/components/DownloadTutorialModal";
 import dbConnect from "@/lib/mongodb";
 import Movie from "@/models/Movie";
 import Favorite from "@/models/Favorite";
 import { clean, cleanOne } from "@/lib/clean";
 
 function MoviePage({ movie, favorites = [] }) {
+  const [showTutorial, setShowTutorial] = useState(false);
+
   return (
     <>
       <Head>
@@ -164,12 +167,13 @@ function MoviePage({ movie, favorites = [] }) {
                 </span>
               </div>
               <div className="p-4">
-                <Link
-                  href={""}
-                  className="flex items-center justify-center h-12 px-3 rounded-xl bg-gray-800 hover:bg-gray-700 active:bg-gray-900 border border-gray-700 text-sm font-medium text-gray-100 transition-colors"
+                <button
+                  type="button"
+                  onClick={() => setShowTutorial(true)}
+                  className="flex items-center justify-center h-12 px-3 rounded-xl bg-gray-800 hover:bg-gray-700 active:bg-gray-900 border border-gray-700 text-sm font-medium text-gray-100 transition-colors cursor-pointer w-full"
                 >
                   آموزش دانلود فیلم
-                </Link>
+                </button>
               </div>
             </div>
           </div>
@@ -339,7 +343,13 @@ function MoviePage({ movie, favorites = [] }) {
                 <div>
                   <div className="py-10 w-[500px] text-center bg-gray-900 rounded-b-xl rounded-tl-xl">
                     <div className="p-3 text-xl w-[70%] mx-auto bg-gray-700 rounded-xl">
-                      <Link href={""}>آموزش دانلود فیلم</Link>
+                      <button
+                        type="button"
+                        onClick={() => setShowTutorial(true)}
+                        className="block w-full text-center cursor-pointer"
+                      >
+                        آموزش دانلود فیلم
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -361,6 +371,11 @@ function MoviePage({ movie, favorites = [] }) {
           </div>
         </div>
       </div>
+
+      <DownloadTutorialModal
+        open={showTutorial}
+        onClose={() => setShowTutorial(false)}
+      />
     </>
   );
 }
